@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nouran Ashraf — Portfolio</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Graphic Designer Portfolio — Nouran Ashraf" />
+
+  <style>
+    /* ----------------------------
+       Variables & Global Reset
+       ---------------------------- */
+    :root{
+      --turquoise: #006d77;
+      --gold: #daa520;
+      --white: #ffffff;
+      --light-gray: #f4f5f6;
+      --text: #243240;
+      --muted: #6b727a;
+      --glass: rgba(255,255,255,0.6);
+      --max-width: 1100px;
+      --radius: 14px;
+      --transition: 250ms ease;
+    }
+
+    *{box-sizing: border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,var(--light-gray) 0%, #ffffff 120%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding-top:72px; /* for fixed nav offset */
+    }
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:40px 24px;}
+
+    /* ----------------------------
+       NAV / HEADER
+       ---------------------------- */
+    header{
+      position:fixed;inset:0 0 auto 0;height:72px;display:flex;align-items:center;justify-content:center;
+      background:rgba(255,255,255,0.75);backdrop-filter: blur(6px);z-index:1000;box-shadow:0 4px 18px rgba(0,0,0,0.06);
+    }
+    nav{width:100%;max-width:var(--max-width);display:flex;align-items:center;justify-content:space-between;padding:12px 20px;}
+
+    .brand{
+      display:flex;gap:12px;align-items:center;font-weight:700;color:var(--text);cursor:pointer;text-decoration:none;
+    }
+    .brand .logo{
+      width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--turquoise),var(--gold));color:white;box-shadow:0 6px 18px rgba(2,48,50,0.12);
+      transition:transform var(--transition);
+    }
+    .brand:hover .logo{transform:translateY(-3px) rotate(-6deg)}
+    .brand span{font-size:18px}
+    .brand span:hover{color:var(--turquoise);transition:color var(--transition)}
+
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600;transition:all var(--transition)}
+    .nav-links a:hover{color:var(--turquoise);background:rgba(0,109,119,0.06)}
+
+    /* Mobile hamburger */
+    .hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer}
+    .hamburger span{width:22px;height:3px;background:var(--text);display:block;border-radius:3px}
+
+    /* ----------------------------
+       HERO
+       ---------------------------- */
+    .hero{display:grid;grid-template-columns:380px 1fr;gap:32px;align-items:center;padding:40px 0}
+    @media(max-width:900px){.hero{grid-template-columns:1fr;gap:18px;padding:26px 0}}
+
+    /* profile circle */
+    .profile{
+      width:320px;height:320px;border-radius:50%;display:grid;place-items:center;margin:auto;position:relative;
+      background:linear-gradient(180deg,#ffffff, #f7fbfb);box-shadow:0 12px 40px rgba(2,48,50,0.08);
+    }
+    .profile .photo{
+      width:260px;height:260px;border-radius:50%;overflow:hidden;display:block;border:8px solid rgba(255,255,255,0.25);position:relative;
+      background: linear-gradient(135deg,var(--turquoise),#48c9b0);
+    }
+    .profile .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    /* glowing border */
+    .profile::after{
+      content:'';position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 120deg,var(--turquoise),var(--gold),#48c9b0,var(--turquoise));filter:blur(12px);opacity:0.05;animation:spin 6s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .profile::before{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 -18px 50px rgba(0,0,0,0.04)}
+
+    .hero-content h1{font-size:28px;margin:0 0 8px;font-weight:700}
+    .hero-content p.lead{margin:6px 0 18px;color:var(--muted);font-weight:500}
+    .cta{display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700;transition:all var(--transition);display:inline-flex;align-items:center;gap:10px}
+    .btn-primary{background:linear-gradient(90deg,var(--turquoise),#0fb4a5);color:white;box-shadow:0 8px 24px rgba(0,109,119,0.12)}
+    .btn-primary:hover{transform:translateY(-4px);filter:brightness(1.03)}
+    .btn-ghost{background:transparent;border:2px solid rgba(36,50,64,0.06);color:var(--text)}
+    .btn-ghost:hover{background:var(--gold);color:white;border-color:var(--gold);transform:translateY(-3px)}
+
+    /* ----------------------------
+       ABOUT
+       ---------------------------- */
+    .card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:0 8px 30px rgba(14,22,30,0.04)}
+    .about{display:flex;gap:20px;align-items:flex-start}
+    .about .desc{flex:1}
+    .about .meta{width:240px}
+
+    /* ----------------------------
+       SKILLS GRID
+       ---------------------------- */
+    .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+    @media(max-width:1000px){.skills-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:640px){.skills-grid{grid-template-columns:repeat(2,1fr)}}
+
+    .skill{background:linear-gradient(180deg,#ffffff, #fafafa);padding:14px;border-radius:12px;text-align:center;font-weight:600;box-shadow:0 6px 20px rgba(12,18,20,0.03);transition:transform var(--transition),box-shadow var(--transition),background var(--transition)}
+    .skill:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 18px 40px rgba(2,48,50,0.07);background:linear-gradient(90deg,var(--turquoise),#48c9b0);color:white}
+
+    /* ----------------------------
+       TIMELINE
+       ---------------------------- */
+    .timeline{position:relative;padding:30px 0}
+    .timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--turquoise),#48c9b0);transform:translateX(-50%);border-radius:8px}
+
+    .event{position:relative;width:50%;padding:14px 28px}
+    .event .bubble{background:var(--white);padding:12px;border-radius:12px;box-shadow:0 8px 30px rgba(12,18,20,0.04);transition:transform var(--transition)}
+    .event .date{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}
+    .left{left:0;text-align:right}
+    .right{left:50%}
+    .event::after{content:'';position:absolute;top:22px;width:18px;height:18px;border-radius:50%;background:var(--white);border:4px solid var(--gold);box-shadow:0 6px 14px rgba(0,0,0,0.06);transform:translateX(-40%)}
+    .left::after{right:-9px}
+    .right::after{left:-9px}
+    .event:hover .bubble{transform:translateY(-6px)}
+
+    /* ----------------------------
+       PROJECTS
+       ---------------------------- */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media(max-width:1000px){.projects-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.projects-grid{grid-template-columns:1fr}}
+
+    .project{border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(15,22,28,0.05);background:var(--white);transition:transform var(--transition),box-shadow var(--transition)}
+    .project:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(2,48,50,0.12)}
+    .project img{width:100%;height:180px;object-fit:cover;display:block}
+    .project .content{padding:14px}
+    .project .meta{display:flex;justify-content:space-between;align-items:center}
+
+    /* ----------------------------
+       EXPERIENCE
+       ---------------------------- */
+    .experience{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    @media(max-width:900px){.experience{grid-template-columns:1fr}}
+    .company{padding:16px;border-radius:12px;background:linear-gradient(180deg,#ffffff,#fbfbfb);box-shadow:0 8px 30px rgba(12,18,20,0.04);transition:transform var(--transition)}
+    .company:hover{transform:translateY(-6px)}
+
+    /* ----------------------------
+       CONTACT
+       ---------------------------- */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:720px){form{grid-template-columns:1fr}}
+    input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #e7e9ec;font-weight:600}
+    textarea{min-height:140px;resize:vertical}
+    .contact-info{display:flex;flex-direction:column;gap:12px}
+    .socials{display:flex;gap:12px}
+    .icon-btn{padding:10px;border-radius:10px;border:none;background:transparent;cursor:pointer;transition:all var(--transition)}
+    .icon-btn:hover{transform:translateY(-4px);color:var(--turquoise)}
+
+    /* ----------------------------
+       FOOTER
+       ---------------------------- */
+    footer{background:#0f1720;color:#dfe7eb;padding:24px}
+    footer .container{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    @media(max-width:720px){footer .container{flex-direction:column;text-align:center}}
+
+    /* ----------------------------
+       Scroll reveal simple classes
+       ---------------------------- */
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity 600ms ease, transform 600ms ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* small tweaks */
+    h2{margin:0 0 16px;font-size:20px}
+    .muted{color:var(--muted);font-weight:600}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#home" class="brand" aria-label="Nouran Ashraf Home">
+        <div class="logo">NA</div>
+        <span>Nouran Ashraf</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="home" class="container hero reveal">
+      <div class="profile card">
+        <div class="photo" title="Nouran Ashraf">
+          <!-- placeholder image; replace with your real image -->
+          <img src="mine.jpg" alt="Nouran Ashraf">
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <h1>Graphic Designer | Cairo, Egypt</h1>
+        <p class="lead">Turning ideas into visuals that inspire.</p>
+        <p class="muted">Creative, visual, and detail-oriented. I design branding, motion graphics, and social content that speaks.</p>
+
+        <div class="cta" style="margin-top:18px">
+          <!-- Download link is a placeholder; replace with actual file path -->
+          <a class="btn btn-primary" href="assets/Nouran_Ashraf_CV.pdf" download>⬇️ Download CV</a>
+          <a class="btn btn-ghost" href="#contact">Contact Me</a>
+        </div>
+
+        <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+          <div class="card" style="padding:10px 14px;display:inline-flex;align-items:center;gap:10px;border-radius:12px">
+            <strong>Graduated:</strong>
+            <span>2025</span>
+          </div>
+
+          <div class="card" style="padding:10px 14px;display:inline-flex;align-items:center;gap:10px;border-radius:12px">
+            <strong>Companies:</strong>
+            <span>Eddmus Innovation · Abnaa El Saeid</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container reveal" style="padding-top:12px">
+      <div class="card about">
+        <div class="desc">
+          <h2>About Me</h2>
+          <p>I am a creative and detail-oriented Graphic Designer, graduated in <strong>2025</strong>. Experienced in branding, motion graphics, and social media design. I worked on projects for <strong>Eddmus Innovation</strong> and <strong>Abnaa El Saeid</strong>, where I contributed to building a company website design.</p>
+
+          <p class="muted">I enjoy crafting visual identities, short animations, and attention-grabbing social content. My workflow blends research, quick concepting, and pixel-perfect execution.</p>
+        </div>
+
+        <div class="meta">
+          <h3 class="muted">Quick Facts</h3>
+          <ul style="padding-left:18px;color:var(--muted)">
+            <li>Location: Cairo, Egypt</li>
+            <li>Role: Graphic Designer</li>
+            <li>Tools: Photoshop · Illustrator · After Effects</li>
+            <li>Availability: Freelance / Contract</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="container reveal">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <!-- list of skills; hover animates each card -->
+        <div class="skill">Photoshop</div>
+        <div class="skill">Illustrator</div>
+        <div class="skill">InDesign</div>
+        <div class="skill">After Effects</div>
+        <div class="skill">Premiere Pro</div>
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">Handmade artist</div>
+        <div class="skill">Branding</div>
+        <div class="skill">Motion Graphics</div>
+        <div class="skill">Social Media</div>
+        <div class="skill">UI/UX Basics</div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS TIMELINE -->
+    <section id="achievements" class="container reveal">
+      <h2>Achievements</h2>
+      <div class="timeline">
+        <div class="event left">
+          <div class="bubble card">
+            <div class="date">Jan 2023</div>
+            <strong>Completed motion graphic and graphic design diplom in russian culture centre </strong>
+            <p class="muted">Solid foundation in responsive layouts, Flexbox, and Grid.</p>
+          </div>
+        </div>
+
+        <div class="event right">
+          <div class="bubble card">
+            <div class="date">Jun 2023</div>
+            <strong>helped designing a website for eddmus innovations</strong>
+            <p class="muted">helped designing a website for eddmus innovations.</p>
+          </div>
+        </div>
+
+        <div class="event left">
+          <div class="bubble card">
+            <div class="date">Sep 2024</div>
+            <strong>Worked with Eddmus Innovation</strong>
+            <p class="muted">Contributed to branding and UI mockups for client projects.</p>
+          </div>
+        </div>
+
+        <div class="event right">
+          <div class="bubble card">
+            <div class="date">Apr 2025</div>
+            <strong>Completed HTML &amp; CSS course and Launched portfolio site to showcase graphic & web experiments </strong>
+            <p class="muted">Led visuals and layout decisions used in the public website.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="container reveal">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+
+        <article class="project">
+          <img src="mine.jpg" alt="Project 1">
+          <div class="content">
+            <h3>tayf</h3>
+            <p class="muted">original idea created by me and Full identity pack and markiting and posters and application prototype.</p>
+            <div class="meta">
+              <span class="muted">Branding · Motion and applictaion prototype</span>
+              <a class="btn btn-ghost" href="#">View More</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="mine.jpg" alt="Project 2">
+          <div class="content">
+            <h3>Social Campaign — eddmus innovation start up company</h3>
+            <p class="muted">Series of animated posts and an event poster and showcase of their work .</p>
+            <div class="meta">
+              <span class="muted">Social · Motion</span>
+              <a class="btn btn-ghost" href="#">View More</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="mine.jpg" alt="Project 3">
+          <div class="content">
+            <h3>Website Concept — eddmus</h3>
+            <p class="muted">Homepage concept and responsive layout used as a base for the dev team.</p>
+            <div class="meta">
+              <span class="muted">Web · UI</span>
+              <a class="btn btn-ghost" href="#">View More</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="container reveal">
+      <h2>Experience</h2>
+      <div class="experience">
+        <div class="company card">
+          <h3>Eddmus Innovation and abnaa elsaeid </h3>
+          <p class="muted">Worked as a visual designer contributing on branding, UI mockups, and a website design for client-facing projects. Collaborated with the dev team to hand off assets and style guidance.</p>
+          <ul style="padding-left:18px;color:var(--muted)">
+            <li>Brand assets & guidelines</li>
+            <li>Website mockups (desktop & mobile)</li>
+            <li>Social motion posts</li>
+          </ul>
+        </div>
+
+        <div class="company card">
+          <h3>Eddmus Innovation</h3>
+          <p class="muted">Led the visual direction for the company's website and produced marketing materials to support product launches.</p>
+          <ul style="padding-left:18px;color:var(--muted)">
+            <li>Homepage & landing pages</li>
+            <li>Visual assets for marketing</li>
+            <li>Coordination with developers</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container reveal" style="padding-bottom:80px">
+      <h2>Contact</h2>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px">
+
+        <div>
+          <div class="card">
+            <form id="contactForm" onsubmit="handleContact(event)">
+              <input type="text" name="name" placeholder="Your name" required />
+              <input type="email" name="email" placeholder="Your email" required style="margin-top:8px" />
+              <textarea name="message" placeholder="Your message" required style="margin-top:8px"></textarea>
+              <div style="margin-top:10px;text-align:left">
+                <button class="btn btn-primary" type="submit">Send Message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="card contact-info">
+          <div>
+            <strong>Email</strong>
+            <div class="muted">noran520@gmail.com</div>
+          </div>
+
+          <div>
+            <strong>Phone</strong>
+            <div class="muted">+20 1150535588</div>
+          </div>
+
+          <div>
+            <strong>Social</strong>
+            <div class="socials">
+              <a class="icon-btn" href="#" aria-label="LinkedIn"></a>
+              <a class="icon-btn" href="#" aria-label="Behance"></a>
+              <a class="icon-btn" href="#" aria-label="GitHub"></a>
+            </div>
+          </div>
+
+          <div style="margin-top:6px;color:var(--muted);font-size:13px">I usually respond within 48 hours. Feel free to reach out for collaborations or freelance projects.</div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div>© 2025 Nouran Ashraf | Built with 💙</div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="#" style="color:inherit;text-decoration:none">LinkedIn</a>
+        <a href="#" style="color:inherit;text-decoration:none">Behance</a>
+        <a href="#" style="color:inherit;text-decoration:none">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Minimal JS for interactivity: mobile nav, reveal on scroll, simple contact handler
+    (function(){
+      // Mobile toggle
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      hamburger.addEventListener('click', ()=>{
+        navLinks.style.display = navLinks.style.display === 'flex' ? '' : 'flex';
+        navLinks.style.flexDirection = 'column';
+        navLinks.style.background = 'rgba(255,255,255,0.95)';
+        navLinks.style.padding = '12px';
+        navLinks.style.position = 'absolute';
+        navLinks.style.right = '20px';
+        navLinks.style.top = '64px';
+        navLinks.style.borderRadius = '10px';
+      });
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll('.reveal');
+      const revealOnScroll = () =>{
+        const trigger = window.innerHeight * 0.85;
+        reveals.forEach(el=>{
+          const top = el.getBoundingClientRect().top;
+          if(top < trigger) el.classList.add('visible');
+        })
+      }
+      window.addEventListener('scroll', revealOnScroll);
+      window.addEventListener('load', revealOnScroll);
+
+      // Simple contact handler (demo)
+      window.handleContact = function(e){
+        e.preventDefault();
+        const form = e.target;
+        const name = form.name.value.trim();
+        // Basic feedback — in real site you'd send to a server or email service
+        alert('Thank you '+(name||'there')+" — your message was sent (demo). I'll reply as soon as I can!");
+        form.reset();
+      }
+
+      // Small accessibility: close mobile menu on link click
+      document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click', ()=>{
+        if(window.innerWidth < 900) navLinks.style.display = '';
+      }))
+
+    })();
+  </script>
+
+</body>
+</html>
